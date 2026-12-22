@@ -1,0 +1,46 @@
+﻿@{
+    ViewData["Title"] = "Accueil";
+}
+
+<section class="p-5 mb-4 bg-body-tertiary rounded-3 text-center">
+    <h1 class="display-5 fw-bold"><i class="bi bi-mortarboard"></i> GestionScolarite</h1>
+    <p class="lead col-lg-8 mx-auto">Gérez les étudiants et les filières de l'école en quelques clics.</p>
+    <a asp-controller="Etudiants" asp-action="Index" class="btn btn-primary btn-lg">Voir les étudiants</a>
+</section>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <i class="bi bi-people fs-2 text-primary"></i>
+                <h5 class="card-title mt-2">@ViewData["NbEtudiants"] étudiants</h5>
+                <p class="card-text text-muted">Consulter, rechercher et inscrire des étudiants.</p>
+                <a asp-controller="Etudiants" asp-action="Index" class="stretched-link"></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <i class="bi bi-diagram-3 fs-2 text-primary"></i>
+                <h5 class="card-title mt-2">@ViewData["NbFilieres"] filières</h5>
+                <p class="card-text text-muted">Génie Informatique, Génie Logiciel, Réseaux...</p>
+                <a asp-controller="Filieres" asp-action="Index" class="stretched-link"></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <i class="bi bi-person-plus fs-2 text-primary"></i>
+                <h5 class="card-title mt-2">Nouvelle inscription</h5>
+                <p class="card-text text-muted">Ajouter un étudiant dans une filière.</p>
+                <a asp-controller="Etudiants" asp-action="Create" class="stretched-link"></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<nav class="navbar navbar-expand-sm bg-primary mb-3" data-bs-theme="dark">
